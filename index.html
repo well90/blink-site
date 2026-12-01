@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Site Blink Automação</title>
+<meta name="description" content="Blink Automação: agentes de IA, BI, e-commerce, cabeamento, CFTV, controle de acesso e suporte de TI num contrato só.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@500..900&family=DM+Sans:wght@400;500;700&display=swap">
+<style>
+:root {
+  /* Layout: faixas de largura total que alternam noite e papel; o sinal da logo é o único elemento que se move. */
+  --night: #0B0C14;
+  --ink: #12142B;
+  --panel: #1E2142;
+  --rule: #2E3260;
+  --paper: #F7F5EF;
+  --paper-rule: #D6D4CC;
+  --lime: #C6F432;
+  --blue: #3D5AFE;
+  --coral: #FF6B4A;
+  --slate: #4A4E69;
+  --mist: #B9BCD6;
+  --display: 'Rubik', 'Trebuchet MS', Arial, sans-serif;
+  --body: 'DM Sans', Arial, sans-serif;
+  color-scheme: dark;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--ink); color: var(--mist); font-family: var(--body); font-size: 18px; line-height: 1.55; -webkit-font-smoothing: antialiased; }
+h1, h2, h3, p, ul, ol { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; }
+a { color: inherit; }
+a:focus-visible, .btn:focus-visible { outline: 3px solid var(--coral); outline-offset: 3px; border-radius: 6px; }
+svg { max-width: 100%; }
+
+.wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+.band { padding: 96px 0; }
+.band.paper { background: var(--paper); color: var(--slate); }
+.band.night { background: var(--night); }
+.band.lime { background: var(--lime); color: var(--ink); }
+
+.eyebrow { font-family: var(--display); font-weight: 700; font-size: 14px; letter-spacing: .22em; text-transform: uppercase; color: var(--lime); }
+.paper .eyebrow { color: var(--blue); }
+h2 { font-weight: 800; font-size: clamp(34px, 4.6vw, 60px); line-height: 1.04; letter-spacing: -.02em; color: var(--paper); margin-top: 14px; }
+.paper h2, .lime h2 { color: var(--ink); }
+.lead { font-size: clamp(18px, 1.7vw, 22px); max-width: 62ch; margin-top: 20px; }
+.hl { color: var(--lime); }
+.paper .hl { color: var(--blue); }
+
+.btn { display: inline-flex; align-items: center; gap: 10px; font-family: var(--display); font-weight: 700; font-size: 17px; text-decoration: none; padding: 15px 26px; border-radius: 999px; border: 2px solid transparent; transition: transform .15s ease, background-color .15s ease; }
+.btn.primary { background: var(--lime); color: var(--ink); }
+.btn.primary:hover { transform: translateY(-2px); background: #D4FA55; }
+.btn.ghost { border-color: var(--rule); color: var(--paper); }
+.btn.ghost:hover { border-color: var(--lime); }
+.btn.dark { background: var(--ink); color: var(--paper); }
+.btn.dark:hover { transform: translateY(-2px); }
+
+/* topo */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; flex-wrap: wrap; padding-top: 28px; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.brand svg { width: 46px; height: 46px; flex: none; }
+.brand b { display: block; font-family: var(--display); font-weight: 800; font-size: 28px; line-height: .95; letter-spacing: -.02em; color: var(--paper); }
+.brand span { display: block; font-size: 10px; font-weight: 700; letter-spacing: .42em; text-transform: uppercase; color: var(--lime); margin-top: 3px; }
+.nav { display: flex; align-items: center; gap: 28px; flex-wrap: wrap; font-weight: 500; font-size: 16px; }
+.nav a { text-decoration: none; color: var(--mist); }
+.nav a:not(.btn):hover { color: var(--lime); }
+.nav .btn { padding: 10px 20px; font-size: 15px; color: var(--ink); }
+
+/* hero */
+.hero { background: var(--night); overflow: hidden; }
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 40px; align-items: center; padding: 72px 0 88px; }
+h1 { font-weight: 900; font-size: clamp(46px, 7.4vw, 104px); line-height: .96; letter-spacing: -.035em; color: var(--paper); margin-top: 18px; }
+.hero .lead { color: var(--mist); }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 34px; }
+.signal { width: 100%; max-width: 460px; justify-self: center; overflow: visible; }
+.signal .wave { fill: none; stroke: var(--lime); stroke-linecap: round; animation: ping 2.6s ease-in-out infinite; }
+.signal .w1 { animation-delay: 0s; }
+.signal .w2 { animation-delay: .16s; }
+.signal .w3 { animation-delay: .32s; }
+.signal .w4 { animation-delay: .48s; }
+.signal .w5 { animation-delay: .64s; }
+.signal .dot { fill: var(--coral); animation: blink 2.6s ease-in-out infinite; }
+@keyframes ping { 0%, 55%, 100% { opacity: .28; } 18% { opacity: 1; } }
+@keyframes blink { 0%, 12%, 100% { opacity: 1; } 6% { opacity: .25; } }
+.facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--rule); }
+.facts li { padding: 26px 24px 30px 0; }
+.facts li + li { padding-left: 24px; border-left: 2px solid var(--rule); }
+.facts b { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(28px, 3.4vw, 44px); line-height: 1; color: var(--lime); font-variant-numeric: tabular-nums; }
+.facts span { display: block; margin-top: 8px; font-size: 16px; }
+
+/* serviços */
+.ledgers { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; margin-top: 56px; }
+.ledger h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-weight: 800; font-size: 26px; color: var(--ink); padding-bottom: 14px; border-bottom: 3px solid var(--ink); }
+.ledger h3 small { font-family: var(--body); font-weight: 700; font-size: 13px; letter-spacing: .16em; text-transform: uppercase; color: var(--blue); }
+.ledger li { display: grid; grid-template-columns: 44px minmax(0, 1fr); gap: 4px 12px; padding: 18px 0; border-bottom: 1px solid var(--paper-rule); }
+.ledger .n { font-family: var(--display); font-weight: 800; font-size: 17px; color: var(--blue); font-variant-numeric: tabular-nums; padding-top: 3px; }
+.ledger b { font-family: var(--display); font-weight: 700; font-size: 20px; color: var(--ink); }
+.ledger p { grid-column: 2; font-size: 16.5px; line-height: 1.45; }
+
+/* economia */
+.bars { margin-top: 52px; display: grid; gap: 30px; }
+.bar-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 6px 20px; }
+.bar-head span { font-weight: 700; color: var(--paper); }
+.bar-head b { font-family: var(--display); font-weight: 800; font-size: clamp(20px, 2.4vw, 30px); color: var(--paper); font-variant-numeric: tabular-nums; }
+.bar-head b.win { color: var(--lime); }
+.track { display: flex; height: 26px; margin-top: 10px; border-radius: 999px; background: var(--panel); overflow: hidden; }
+.track i { display: block; height: 100%; }
+.track .solid { background: var(--mist); }
+.track .range { background: repeating-linear-gradient(135deg, var(--mist) 0 6px, transparent 6px 12px); opacity: .55; }
+.track .blink { background: var(--lime); border-radius: 999px; }
+.bar-note { font-size: 15px; margin-top: 8px; }
+.roles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; margin-top: 52px; }
+.role { background: var(--ink); border: 2px solid var(--rule); border-radius: 22px; padding: 24px; display: flex; flex-direction: column; gap: 8px; }
+.role small { font-weight: 700; font-size: 12.5px; letter-spacing: .16em; text-transform: uppercase; color: var(--mist); }
+.role b { font-family: var(--display); font-weight: 800; font-size: 24px; line-height: 1.1; color: var(--paper); font-variant-numeric: tabular-nums; }
+.role span { font-size: 15px; line-height: 1.4; }
+.role.total { background: var(--lime); border-color: var(--lime); color: var(--ink); }
+.role.total small, .role.total b { color: var(--ink); }
+.fine { margin-top: 28px; font-size: 14.5px; max-width: 86ch; color: var(--mist); }
+.fine a { text-underline-offset: 3px; }
+
+/* processo */
+.steps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; margin-top: 56px; counter-reset: step; border-top: 3px solid var(--ink); }
+.steps li { counter-increment: step; padding: 26px 24px 0 0; }
+.steps li + li { padding-left: 24px; border-left: 1px solid var(--paper-rule); }
+.steps li::before { content: counter(step, decimal-leading-zero); display: block; font-family: var(--display); font-weight: 900; font-size: 54px; line-height: 1; color: var(--blue); font-variant-numeric: tabular-nums; }
+.steps b { display: block; font-family: var(--display); font-weight: 700; font-size: 22px; color: var(--ink); margin-top: 14px; }
+.steps p { font-size: 16.5px; margin-top: 6px; }
+
+/* por que */
+.why { display: grid; gap: 22px; margin-top: 30px; }
+.why li { font-family: var(--display); font-weight: 800; font-size: clamp(28px, 4.2vw, 56px); line-height: 1.05; letter-spacing: -.02em; text-wrap: balance; }
+.why em { font-style: normal; color: var(--blue); }
+
+/* contato */
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; align-items: end; }
+.reach { display: grid; gap: 0; border-top: 2px solid var(--rule); }
+.reach li { padding: 18px 0; border-bottom: 2px solid var(--rule); }
+.reach small { display: block; font-weight: 700; font-size: 12.5px; letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
+.reach a, .reach span { display: block; font-size: 20px; color: var(--paper); text-decoration: none; margin-top: 4px; overflow-wrap: anywhere; }
+.reach a:hover { color: var(--lime); }
+footer { background: var(--night); padding: 28px 0; font-size: 14.5px; }
+footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; }
+
+@media (max-width: 900px) {
+  .band { padding: 68px 0; }
+  .hero-grid { grid-template-columns: minmax(0, 1fr); padding: 48px 0 56px; }
+  .signal { max-width: 260px; justify-self: start; order: -1; }
+  .ledgers, .contact-grid { grid-template-columns: minmax(0, 1fr); gap: 44px; }
+  .roles, .steps { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .steps li { padding: 24px 16px 20px 0; }
+  .steps li + li { padding-left: 16px; }
+  .steps li:nth-child(3) { padding-left: 0; border-left: 0; }
+  .steps li:nth-child(n+3) { border-top: 1px solid var(--paper-rule); }
+}
+@media (max-width: 560px) {
+  body { font-size: 17px; }
+  .nav a:not(.btn) { display: none; }
+  .facts { grid-template-columns: minmax(0, 1fr); }
+  .facts li { padding: 18px 0; }
+  .facts li + li { padding-left: 0; border-left: 0; border-top: 2px solid var(--rule); }
+  .roles { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .signal .wave, .signal .dot { animation: none; opacity: 1; }
+  .btn { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="hero" id="inicio">
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="#inicio" aria-label="Blink Automação, início">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="18" y="12" width="13" height="76" rx="6.5" fill="#F7F5EF"/><circle cx="48" cy="63" r="20" fill="none" stroke="#F7F5EF" stroke-width="13"/><path d="M60 24 A18 18 0 0 1 78 42" fill="none" stroke="#C6F432" stroke-width="8" stroke-linecap="round"/><path d="M60 8 A34 34 0 0 1 94 42" fill="none" stroke="#C6F432" stroke-width="8" stroke-linecap="round"/><circle cx="62" cy="40" r="5" fill="#FF6B4A"/></svg>
+        <div><b>blink</b><span>automação</span></div>
+      </a>
+      <nav class="nav" aria-label="Seções do site">
+        <a href="#servicos">Serviços</a>
+        <a href="#economia">Economia</a>
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#contato">Contato</a>
+        <a class="btn primary" href="https://wa.me/5511911814632">WhatsApp</a>
+      </nav>
+    </div>
+
+    <div class="hero-grid">
+      <div>
+        <p class="eyebrow">TI, automação e sistemas para empresas</p>
+        <h1>Tecnologia que trabalha <span class="hl">por você.</span></h1>
+        <p class="lead">A Blink cuida da rede, das câmeras, dos sistemas e dos relatórios da sua empresa. Você fala com um parceiro só, do cabo ao agente de IA.</p>
+        <div class="cta">
+          <a class="btn primary" href="https://wa.me/5511911814632">Falar no WhatsApp</a>
+          <a class="btn ghost" href="#servicos">Ver os serviços</a>
+        </div>
+      </div>
+      <svg class="signal" viewBox="0 -50 150 150" role="img" aria-label="Marca da Blink: letra b emitindo ondas de sinal">
+        <rect x="18" y="12" width="13" height="76" rx="6.5" fill="#F7F5EF"/>
+        <circle cx="48" cy="63" r="20" fill="none" stroke="#F7F5EF" stroke-width="13"/>
+        <path class="wave w1" d="M60 24 A18 18 0 0 1 78 42" stroke-width="8"/>
+        <path class="wave w2" d="M60 8 A34 34 0 0 1 94 42" stroke-width="8"/>
+        <path class="wave w3" d="M60 -8 A50 50 0 0 1 110 42" stroke-width="6"/>
+        <path class="wave w4" d="M60 -24 A66 66 0 0 1 126 42" stroke-width="4.5"/>
+        <path class="wave w5" d="M60 -40 A82 82 0 0 1 142 42" stroke-width="3"/>
+        <circle class="dot" cx="62" cy="40" r="5"/>
+      </svg>
+    </div>
+
+    <ul class="facts">
+      <li><b>11 serviços</b><span>Do digital à infraestrutura, com a mesma equipe.</span></li>
+      <li><b>1 contrato</b><span>Mensalidade fixa, sem encargos trabalhistas.</span></li>
+      <li><b>Mais de 70%</b><span>De redução de custo frente a uma equipe interna.</span></li>
+    </ul>
+  </div>
+</header>
+
+<main>
+
+<section class="band paper" id="servicos">
+  <div class="wrap">
+    <p class="eyebrow">O que fazemos</p>
+    <h2>Do digital ao físico, <span class="hl">tudo num lugar só.</span></h2>
+    <p class="lead">Quem instala a sua rede é a mesma equipe que monta o seu dashboard. Menos fornecedores, menos jogo de empurra.</p>
+
+    <div class="ledgers">
+      <div class="ledger">
+        <h3>Digital <small>4 serviços</small></h3>
+        <ol>
+          <li><span class="n">01</span><b>Agentes de IA</b><p>Assistentes que atendem clientes, consultam seus sistemas e resolvem tarefas repetitivas 24 horas por dia.</p></li>
+          <li><span class="n">02</span><b>BI e dashboards</b><p>Vendas, estoque e financeiro num painel só, atualizado e fácil de ler.</p></li>
+          <li><span class="n">03</span><b>Pequenos projetos</b><p>Landing pages, sistemas internos e integrações entre ERP, banco e loja.</p></li>
+          <li><span class="n">04</span><b>E-commerce e Nuvemshop</b><p>Loja virtual montada com catálogo, pagamento, frete e integrações.</p></li>
+        </ol>
+      </div>
+      <div class="ledger">
+        <h3>Infra e instalações <small>7 serviços</small></h3>
+        <ol>
+          <li><span class="n">05</span><b>Cabeamento estruturado</b><p>Projeto, rack organizado e pontos testados, com documentação no final.</p></li>
+          <li><span class="n">06</span><b>CFTV</b><p>Câmeras no lugar certo, gravação segura e imagens no celular.</p></li>
+          <li><span class="n">07</span><b>Fechadura eletrônica</b><p>Abertura por senha, cartão, biometria ou celular.</p></li>
+          <li><span class="n">08</span><b>Controle de acesso Control iD</b><p>Acesso e ponto com reconhecimento facial ou biometria, com registro de quem entrou e quando.</p></li>
+          <li><span class="n">09</span><b>Casa inteligente</b><p>Luz, clima, segurança e cenas por voz ou aplicativo.</p></li>
+          <li><span class="n">10</span><b>Suporte presencial e remoto</b><p>Computadores, impressoras e rede funcionando, no local ou por acesso remoto.</p></li>
+          <li><span class="n">11</span><b>Manutenção de servidores</b><p>Preventiva, backups, atualizações e monitoramento.</p></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band night" id="economia">
+  <div class="wrap">
+    <p class="eyebrow">A conta</p>
+    <h2>Mais de 70% de <span class="hl">redução de custo.</span></h2>
+    <p class="lead">Para ter suporte, relatórios e gestão de TI dentro de casa, uma empresa contrataria três profissionais. A Blink entrega isso, e ainda cuida do CFTV, por uma mensalidade fixa.</p>
+
+    <div class="bars">
+      <div>
+        <div class="bar-head"><span>Equipe interna, 3 profissionais CLT</span><b>R$ 29,9 a 36,5 mil por mês</b></div>
+        <div class="track" aria-hidden="true"><i class="solid" style="width:81.9%"></i><i class="range" style="width:18.1%"></i></div>
+        <p class="bar-note">R$ 359 a 438 mil por ano. A parte listrada é a variação conforme o regime tributário da empresa.</p>
+      </div>
+      <div>
+        <div class="bar-head"><span>Blink Automação, 1 contrato</span><b class="win">Mais de 70% menos</b></div>
+        <div class="track" aria-hidden="true"><i class="blink" style="width:24.6%"></i></div>
+        <p class="bar-note">Menos de 30% do custo da equipe interna. O valor é definido em proposta, conforme o que a sua empresa precisa.</p>
+      </div>
+    </div>
+
+    <ul class="roles">
+      <li class="role"><small>Suporte de TI</small><b>R$ 5,1 a 6,2 mil</b><span>Analista de suporte, por mês. Salário médio de R$ 3.991.</span></li>
+      <li class="role"><small>Relatórios e BI</small><b>R$ 7,2 a 8,8 mil</b><span>Analista de BI, por mês. Salário médio de R$ 5.665.</span></li>
+      <li class="role"><small>Gestão e projetos</small><b>R$ 17,7 a 21,6 mil</b><span>Gerente de TI e projetos, por mês. Salário médio de R$ 13.920.</span></li>
+      <li class="role total"><small>Os três juntos</small><b>R$ 29,9 a 36,5 mil</b><span>Por mês, com encargos, 13º e férias. Sem contar benefícios.</span></li>
+    </ul>
+
+    <p class="fine">Estimativa com salários médios do <a href="https://www.salario.com.br/">Portal Salário/CAGED</a> (Brasil, junho de 2025 a maio de 2026) e custo CLT de 1,27 a 1,55 vez o salário, conforme o regime tributário, segundo o <a href="https://valorfinal.com.br/estudos/quanto-custa-um-funcionario-clt">estudo ValorFinal 2026</a>. Vale-transporte, vale-refeição e plano de saúde não entram na conta.</p>
+  </div>
+</section>
+
+<section class="band paper" id="como-funciona">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2>Do papo ao resultado, <span class="hl">em 4 passos.</span></h2>
+    <ol class="steps">
+      <li><b>Conversa</b><p>Entendemos a dor e o objetivo do negócio.</p></li>
+      <li><b>Proposta</b><p>Escopo claro, prazo e investimento definidos.</p></li>
+      <li><b>Entrega</b><p>Execução com o progresso à vista em cada etapa.</p></li>
+      <li><b>Suporte</b><p>Acompanhamento, ajustes e treinamento do time.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band lime" id="por-que">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--ink)">Por que a Blink</p>
+    <ul class="why">
+      <li>Um parceiro só, <em>do servidor ao site.</em></li>
+      <li>Linguagem de negócio, <em>sem manual técnico.</em></li>
+      <li>Soluções do tamanho <em>da sua empresa.</em></li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="contato">
+  <div class="wrap contact-grid">
+    <div>
+      <p class="eyebrow">Bora conversar?</p>
+      <h2>Qual problema a gente <span class="hl">resolve primeiro?</span></h2>
+      <p class="lead">Conte o que está travando a sua operação. A primeira conversa é para entender o cenário e dizer o que dá para fazer.</p>
+      <div class="cta">
+        <a class="btn primary" href="https://wa.me/5511911814632">Chamar no WhatsApp</a>
+      </div>
+    </div>
+    <ul class="reach">
+      <li><small>WhatsApp</small><a href="https://wa.me/5511911814632">(11) 91181-4632</a></li>
+      <li><small>E-mail</small><a href="mailto:contato@blinkrevenda.com.br">contato@blinkrevenda.com.br</a></li>
+      <li><small>Site</small><span>www.blinkautomacao.com.br</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Blink Automação</span>
+    <span>TI, automação e sistemas para empresas</span>
+  </div>
+</footer>
+
+</body>
+</html>
